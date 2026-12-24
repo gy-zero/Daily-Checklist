@@ -1,5 +1,5 @@
 const PREFIX='daily-checklist-shell:'+self.registration.scope+':';
-const CACHE=PREFIX+'0.7.0';
+const CACHE=PREFIX+'1.0.0';
 const SHELL=['./','./index.html','./styles.css','./js/app.js','./js/dates.js','./js/tasks.js','./js/storage.js','./js/i18n.js','./js/undo.js','./js/pwa.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'}))))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));

@@ -1,8 +1,12 @@
-# v0.7 RC regression report
+# v1.0 Release — 最終回歸測試
+日期：2026-12-24
+
 - America/Los_Angeles: 15/15 Node tests passed.
 - Asia/Taipei: 15/15 Node tests passed.
-- All JS modules and service worker: node --check passed.
-- Existing app.js, dates.js, tasks.js, storage.js, undo.js, i18n.js and pwa.js unchanged from v0.6.
-- Service worker mock tests cover installation, offline shell, explicit activation and isolated cache cleanup; not actual browser update.
-- Browser check attempted: Chromium navigation failed with ERR_BLOCKED_BY_ADMINISTRATOR at localhost:8765. No browser interaction assertions ran.
-- Pending: mobile typography, long text wrapping, desktop visual comparison, actual offline and v0.6→v0.7 update with data retention. User reported v0.6 checks OK; not independently verified here.
+- All application JS, service worker and JS tests: node --check passed.
+- All js/ modules, styles.css, manifest and icons byte-identical to v0.7 RC.
+- PWA mock: install, offline shell, isolated cache cleanup and explicit activation passed with cache version 1.0.0.
+- Chromium browser test attempted: ERR_BLOCKED_BY_ADMINISTRATOR at localhost:8765; no interaction assertions executed. Raw output in tests/browser-results.txt.
+- User reported v0.7 RC interface and functions OK; individual PWA cross-version update results not supplied.
+- Pending after deployment: RC to release update, actual offline reopen, data retention and version label. No independent real-device verification or GitHub deployment performed in this release task.
+- ZIP integrity verified after packaging.
