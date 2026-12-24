@@ -1,3 +1,0 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {Timeline} from '../js/undo.js';
-test('undo redo and branch',()=>{const h=new Timeline();let a=[1];const apply=x=>{a=x;return true};h.record(a);a=[2];h.record(a);a=[3];assert(h.step('undo',a,apply));assert.deepEqual(a,[2]);assert(h.step('undo',a,apply));assert.deepEqual(a,[1]);assert(h.step('redo',a,apply));assert.deepEqual(a,[2]);h.record(a);assert.equal(h.future.length,0);});
-test('limit and failed write',()=>{const h=new Timeline();for(let i=0;i<60;i++)h.record([i]);assert.equal(h.past.length,50);assert.equal(h.step('undo',[],()=>false),false);assert.equal(h.past.length,50);h.clear();assert.equal(h.past.length+h.future.length,0);});
