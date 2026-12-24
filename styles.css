@@ -4,3 +4,14 @@
 .drop-target{outline:2px solid #27866c;border-radius:7px}.actions:not([open]) .menu{display:none}.task{min-width:0}.entry{width:100%}
 
 .sortable{cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}.sortable .task-text{cursor:grab}.sortable.dragging{opacity:.65;cursor:grabbing}.sortable:focus-visible{outline:2px solid #27866c}.update-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.update-banner[hidden]{display:none}
+
+/* Stage 6: narrow touch screens only; desktop styles unchanged. */
+@media (max-width: 680px) and (pointer: coarse) {
+  .task-text { font-size: 1.2rem; line-height: 1.5; }
+  .day h2 { font-size: 18.7px; }
+  .progress-label { font-size: 15.4px; }
+  .entry input, .entry button, .menu button { font-size: 1.15rem; }
+  .entry input { min-width: 0; }
+  .entry button { flex-shrink: 0; }
+  .task-text { white-space: normal; overflow-wrap: anywhere; }
+}
