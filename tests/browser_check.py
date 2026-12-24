@@ -9,6 +9,6 @@ with sync_playwright() as p:
  page.locator('.day').nth(1).get_by_role('button',name='順延至今天').click();assert page.locator('.day').first.locator('.task').count()==2;assert page.locator('.day').nth(1).locator('.rolled_over').count()==1
  page.get_by_role('button',name='Undo 復原').click();assert page.locator('.day').first.locator('.task').count()==1
  page.get_by_role('button',name='Redo 重做').click();assert page.locator('.day').first.locator('.task').count()==2
- page.locator('.day').first.locator('.grip').first.focus();page.keyboard.press('ArrowDown');assert page.locator('.day').first.locator('.task-text').first.inner_text()=='task1'
+ page.locator('.day').first.locator('.sortable').first.focus();page.keyboard.press('ArrowDown');assert page.locator('.day').first.locator('.task-text').first.inner_text()=='task1'
  page.reload();assert page.locator('.task').count()==4;assert page.get_by_role('button',name='Redo 重做').is_disabled();assert not errors,errors
  print('browser checks passed');b.close()
